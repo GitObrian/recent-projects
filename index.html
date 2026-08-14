@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNIT Recent Projects</title>
+  <link rel="stylesheet" type="text/css" href="assets/css/styles.css">
+    
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- 1. LEFT NAVIGATION PANEL -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="assets/imgs/mn-logo.png"
+            width="100%"
+            height="auto"
+            margin-bottom="10px" />
+        <h2>Recent Projects</h2>
+      </div>
+
+      <div class="sidebar-featured">
+        <div class="featured-header">Featured Projects</div>
+        <div class="featured-list" id="featured-list"></div>
+      </div>
+
+      <nav class="sidebar-nav" id="project-list">
+        <!-- Rendered via JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        &copy; MNIT
+      </div>
+    </aside>
+
+    <!-- 2. CENTER HERO AREA -->
+    <main class="hero-main">
+      <div class="hero-content">
+        <div>
+            <img src="https://mn.gov/mnit/assets/mn-minnesota-it-services-logo_tcm38-255509.png"
+            width="60%"
+            height="auto"
+            margin-bottom="10px" />
+        </div>
+        <br />
+        <p>Here are some of our recent projects and digital works.</p>
+        
+        <button class="btn-primary" id="open-drawer-btn">
+          <span>See Recent Projects</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- 3. SLIDE-IN CAROUSEL DRAWER -->
+    <div class="drawer" id="carousel-drawer">
+      <button class="drawer-close" id="close-drawer-btn" aria-label="Close">&times;</button>
+
+      <div class="drawer-viewport">
+        <div class="carousel-stage">
+          
+          <!-- Browser Frame Container -->
+          <div class="browser-window">
+            <div class="browser-header">
+              <div class="browser-dots">
+                <span class="browser-dot close"></span>
+                <span class="browser-dot minimize"></span>
+                <span class="browser-dot expand"></span>
+              </div>
+              <div class="browser-address-bar" id="browser-url">preview.internal</div>
+            </div>
+            <div class="slide-image-wrapper">
+              <img id="carousel-img" src="" alt="Project Preview">
+            </div>
+          </div>
+
+          <div class="slide-details">
+            <div class="slide-info">
+              <h3 class="slide-title" id="carousel-title"></h3>
+              <p class="slide-description" id="carousel-description"></p>
+            </div>
+            <a href="#" class="slide-link" id="carousel-link" target="_blank">Visit Site &rarr;</a>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <span class="counter" id="carousel-counter">01 / 12</span>
+          <div class="nav-buttons">
+            <button id="prev-btn">&larr; Prev</button>
+            <button id="next-btn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backdrop overlay -->
+    <div class="backdrop" id="drawer-backdrop"></div>
+
+  </div>
+<script src="assets/scripts/script.js"></script>
+</body>
+</html>
