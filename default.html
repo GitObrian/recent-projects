@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8fb">
+<title>Recent Projects — MNIT</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --paper: #f5f8fb;
+  --ink: #003865;
+  --muted: #627789;
+  --line: #dce5ec;
+  --accent: #d4ec7a;
+  --surface: #fff;
+  --radius: 3px;
+  --sans: 'DM Sans', sans-serif;
+  --display: 'Manrope', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font: inherit; }
+button { color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+.site {
+  width: min(1440px, 100%);
+  margin: auto;
+  padding: 0 6.1%;
+}
+
+header {
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.brand-mark {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  background: #003865;
+  color: white;
+  font-family: var(--display);
+  font-size: 12px;
+}
+
+.header-note {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hero {
+  padding: 10px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #80b94a;
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(54px, 8.3vw, 112px);
+  font-weight: 500;
+  letter-spacing: -.085em;
+  line-height: .99;
+  margin: 27px 0 25px;
+  max-width: 850px;
+}
+
+.hero h1 span { color: #9ab0c2; }
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.hero-copy {
+  max-width: 410px;
+  color: #52687a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hero-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hero-count strong {
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -.05em;
+}
+
+.archive {
+  padding: 10px 0 0px;
+}
+
+.featured {
+  padding: 34px 0 42px;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.featured-card-link { display: block; }
+
+.featured-card-image {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #f5f8fb;
+  padding: 10px;
+  border: 1px solid #dce5ec;
+  border-radius: 4px;
+}
+
+.featured-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  border-radius: 4px;
+}
+
+.featured-card:hover .featured-card-image img { transform: scale(1.035); }
+
+.featured-card-meta { padding-top: 13px; }
+
+.featured-card-name {
+  margin: 0 0 5px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.featured-card-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 23px;
+  flex-wrap: wrap;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 210px;
+}
+
+.search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 40px 0 15px;
+  border: 1px solid var(--line);
+  background: transparent;
+  outline: none;
+  border-radius: var(--radius);
+  font-size: 12px;
+  transition: border .2s;
+}
+
+.search input:focus { border-color: var(--ink); }
+
+.search input::placeholder { color: #a4a49d; }
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.select-wrap select {
+  height: 46px;
+  min-width: 174px;
+  padding: 0 34px 0 13px;
+  border: 1px solid var(--line);
+  background-color: transparent;
+  border-radius: var(--radius);
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+.view-switch {
+  display: flex;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px;
+  gap: 3px;
+}
+
+.view-switch button {
+  border: 0;
+  background: transparent;
+  width: 36px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 17px;
+  border-radius: 2px;
+}
+
+.view-switch button.active {
+  background: var(--ink);
+  color: white;
+}
+
+.results-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+
+.results-line strong {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 23px;
+}
+
+.project {
+  min-width: 0;
+  animation: appear .4s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.project-link { display: block; }
+
+.project-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #f5f8fb;
+  padding: 10px;
+  border: 1px solid #dce5ec;
+  border-radius: 4px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  border-radius: 4px;
+}
+
+.project:hover .project-image img { transform: scale(1.035); }
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20,20,18,.0);
+  transition: background .3s;
+}
+
+.project-overlay span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .3s;
+  font-size: 19px;
+}
+
+.project:hover .project-overlay { background: rgba(20,20,18,.12); }
+.project:hover .project-overlay span { opacity: 1; transform: translateY(0); }
+
+.project-meta {
+  padding: 17px 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.project-name {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  margin: 0 0 7px;
+}
+
+.project-description {
+  max-width: 470px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.project-index {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: #8da1b0;
+  margin-bottom: 9px;
+  display: block;
+}
+
+.grid.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.list .project {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list .project-link {
+  display: grid;
+  grid-template-columns: 75px 1fr auto;
+  align-items: center;
+  gap: 22px;
+}
+
+.list .project-image { aspect-ratio: 1; }
+
+.list .project-image img { transition: transform .3s; }
+
+.list .project-meta {
+  padding: 0;
+  align-items: center;
+}
+
+.list .project-name { font-size: 16px; }
+
+.list .project-overlay { display: none; }
+
+.list .project-index { margin: 0 0 6px; }
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.page-info {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.page-actions { display: flex; gap: 7px; }
+
+.page-actions button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: .2s;
+}
+
+.page-actions button:hover:not(:disabled) {
+  background: var(--ink);
+  color: white;
+}
+
+.page-actions button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.page-numbers {
+  display: flex;
+  gap: 5px;
+}
+
+.page-numbers button {
+  width: 35px;
+  height: 35px;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.page-numbers button.active {
+  background: var(--ink);
+  color: white;
+}
+
+.empty {
+  padding: 75px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.empty strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0 33px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+footer a { color: var(--ink); }
+
+@media(max-width:700px) {
+  .site { padding: 0 21px; }
+  header { height: 65px; }
+  .hero { padding: 75px 0 43px; }
+  .hero h1 { font-size: clamp(55px, 13vw, 82px); }
+  .hero-bottom { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .hero-copy { font-size: 13px; }
+  .archive { padding-top: 32px; }
+  .featured { padding: 28px 0 32px; }
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+  .featured-card-name { font-size: 14px; }
+  .featured-card-description { font-size: 10px; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; }
+  .search { grid-column: 1 / -1; }
+  .select-wrap select { width: 100%; min-width: 0; }
+  .view-switch { justify-self: end; }
+  .grid { grid-template-columns: 1fr; gap: 26px; }
+  .project-name { font-size: 18px; }
+  .list .project-link { grid-template-columns: 65px 1fr; gap: 13px; }
+  .list .project-name { font-size: 14px; }
+  .page-numbers button { width: 29px; }
+  footer { flex-direction: column; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<header>
+  <a class="brand" href="#">
+    <span class="brand-mark">M</span>
+    <span>MNIT <span style="font-weight:400;color:#627789">/ Recent Projects</span></span>
+  </a>
+  <div class="header-note">Minnesota IT Services</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> A collection of digital work</div>
+    <h1>Recent <span>projects.</span></h1>
+    <div class="hero-bottom">
+      <p class="hero-copy">
+        Here are some of our recent projects and digital works.
+      </p>
+      <div class="hero-count">
+        <strong id="totalCount">00</strong><br>
+        RECENT PROJECTS
+      </div>
+    </div>
+  </section>
+
+  <section class="featured" aria-labelledby="featured-heading">
+    <div class="archive-heading">
+      <span class="section-label" id="featured-heading">01 / Featured projects</span>
+      <span class="section-label">Selected work ↘</span>
+    </div>
+    <div id="featuredProjects" class="featured-grid"></div>
+  </section>
+
+  <section class="archive" id="work">
+    <div class="archive-heading">
+      <span class="section-label">02 / Recent projects</span>
+      <span class="section-label">Explore the collection ↘</span>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <input id="search" type="search"
+          placeholder="Search projects, categories, keywords..."
+          aria-label="Search projects">
+        <span class="search-icon">⌕</span>
+      </div>
+
+      <div class="select-wrap">
+        <select id="sort" aria-label="Sort projects">
+          <option value="order">Project order</option>
+          <option value="az">Alphabetical: A–Z</option>
+          <option value="za">Alphabetical: Z–A</option>
+        </select>
+      </div>
+
+      <div class="view-switch" aria-label="Display mode">
+        <button id="gridBtn" class="active" aria-label="Grid view"
+          aria-pressed="true" title="Grid view">▦</button>
+        <button id="listBtn" aria-label="List view"
+          aria-pressed="false" title="List view">☰</button>
+      </div>
+    </div>
+
+    <div class="results-line">
+      <span id="resultCount">Showing 00 projects</span>
+      <span>10 / PAGE</span>
+    </div>
+
+    <div id="projects" class="grid" aria-live="polite"></div>
+
+    <div class="pagination" id="pagination">
+      <span class="page-info" id="pageInfo">PAGE 01</span>
+      <div class="page-actions">
+        <button id="prev" aria-label="Previous page">←</button>
+        <div id="pageNumbers" class="page-numbers"></div>
+        <button id="next" aria-label="Next page">→</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© MNIT · Digital works</span>
+  <a href="#work">Back to top ↑</a>
+  <span>Designed with intention.</span>
+</footer>
+
+</div>
+
+<script>
+const projects = [
+  {
+    title: "AELSLAGID",
+    description: "Architecture, Engineering, Land Surveying, Landscape Architecture, Geoscience and Interior Design.",
+    image: "assets/imgs/aelsgid.jpg",
+    url: "https://mn.gov/aelslagid/"
+  },
+  {
+    title: "BOA",
+    description: "Board of Accountancy.",
+    image: "assets/imgs/boa.jpg",
+    url: "https://mn.gov/boa/"
+  },
+  {
+    title: "BOSA",
+    description: "Board Of School Administrators.",
+    image: "assets/imgs/bosa.jpg",
+    featuredImage: "assets/imgs/featured/bosa.jpg",
+    url: "https://stage.wcm.mnit.mn.gov/bosa/"
+  },
+  {
+    title: "CMAH",
+    description: "The Council for Minnesotans of African Heritage",
+    image: "assets/imgs/cmah.jpg",
+    featuredImage: "assets/imgs/featured/cmah.jpg",
+    url: "https://stage.wcm.mnit.mn.gov/cmah/new-index.jsp"
+  },
+  {
+    title: "GRANTS",
+    description: "Grant management and distribution systems.",
+    image: "assets/imgs/grants.jpg",
+    url: "https://mn.gov/grants/"
+  },
+  {
+    title: "MnGeo",
+    description: "Minnesota Geospatial Information Office.",
+    image: "assets/imgs/mngeo.jpg",
+    url: "https://mn.gov/mngeo/"
+  },
+  {
+    title: "MNNG",
+    description: "Minnesota National Guard.",
+    image: "assets/imgs/mnng.jpg",
+    featuredImage: "assets/imgs/featured/mnng.jpg",
+    url: "https://mn.gov/mnng/"
+  },
+  {
+    title: "OACT",
+    description: "Minnesota Office of Appellate Counsel And Training",
+    image: "assets/imgs/oact.jpg",
+    featuredImage: "assets/imgs/featured/oact.jpg",
+    url: "https://stage.wcm.mnit.mn.gov/oact/index.jsp"
+  },
+  {
+    title: "OBFC",
+    description: "Office of the Ombuds for Corrections.",
+    image: "assets/imgs/obfc.jpg",
+    url: "https://mn.gov/obfc/"
+  },
+  {
+    title: "OEMS",
+    description: "The Office of Emergency Medical Services.",
+    image: "assets/imgs/oems.jpg",
+    url: "https://mn.gov/oems/"
+  },
+  {
+    title: "OEOA",
+    description: "The Office of Equity, Opportunity, and Accessibility.",
+    image: "assets/imgs/oeoa.jpg",
+    url: "https://mn.gov/oeoa/"
+  },
+  {
+    title: "OIG",
+    description: "Minnesota’s Office of the Inspector General",
+    image: "assets/imgs/oig.jpg",
+    featuredImage: "assets/imgs/featured/oig.jpg",
+    url: "https://mn.gov/oig/"
+  },
+  {
+    title: "PERB",
+    description: "Public Employment Relations Board.",
+    image: "assets/imgs/perb.jpg",
+    featuredImage: "assets/imgs/featured/perb.jpg",
+    url: "https://mn.gov/perb/"
+  },
+  {
+    title: "PUC",
+    description: "Public Utilities Commission.",
+    image: "assets/imgs/puc.jpg",
+    url: "https://mn.gov/puc/"
+  },
+  {
+    title: "Sandbox Homepage",
+    description: "Internal sandbox testing environment.",
+    image: "assets/imgs/sandbox.jpg",
+    url: "https://stage.wcm.mnit.mn.gov/sandbox/index.jsp"
+  }
+];
+
+const PAGE_SIZE = 10;
+
+let currentPage = 1;
+let currentView = "grid";
+
+const projectsEl = document.getElementById("projects");
+const featuredProjectsEl = document.getElementById("featuredProjects");
+const searchEl = document.getElementById("search");
+const sortEl = document.getElementById("sort");
+
+const escapeHTML = value => String(value ?? "").replace(
+  /[&<>"']/g,
+  c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]
+);
+
+function getFilteredProjects() {
+  const query = searchEl.value.trim().toLowerCase();
+  const sorted = [...projects].filter(project => {
+    const searchable = [
+      project.title,
+      project.description,
+      ...(project.tags || [])
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(query);
+  });
+
+  switch (sortEl.value) {
+    case "az":
+      sorted.sort((a,b) =>
+        a.title.localeCompare(b.title));
+      break;
+
+    case "za":
+      sorted.sort((a,b) =>
+        b.title.localeCompare(a.title));
+      break;
+
+    case "order":
+      break;
+  }
+
+  return sorted;
+}
+
+function renderFeaturedProjects() {
+  const featuredProjects = projects.filter(project => project.featuredImage);
+
+  featuredProjectsEl.innerHTML = featuredProjects.map(project => {
+    const title = escapeHTML(project.title);
+    const description = escapeHTML(project.description);
+    const image = escapeHTML(project.featuredImage);
+    const url = escapeHTML(project.url);
+
+    return `
+      <article class="featured-card">
+        <a class="featured-card-link" href="${url}" target="_blank" rel="noopener noreferrer">
+          <div class="featured-card-image">
+            <img src="${image}" alt="${title}" loading="lazy">
+          </div>
+          <div class="featured-card-meta">
+            <h3 class="featured-card-name">${title}</h3>
+            <p class="featured-card-description">${description}</p>
+          </div>
+        </a>
+      </article>`;
+  }).join("");
+}
+
+function renderProjects() {
+  const filtered = getFilteredProjects();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+  currentPage = Math.min(currentPage, totalPages);
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const visible = filtered.slice(start, start + PAGE_SIZE);
+
+  document.getElementById("totalCount").textContent =
+    String(projects.length).padStart(2, "0");
+
+  document.getElementById("resultCount").innerHTML =
+    `Showing <strong>${visible.length ? start + 1 + "–" + (start + visible.length) : "0"}</strong> of <strong>${filtered.length}</strong> projects`;
+
+  document.getElementById("pageInfo").textContent =
+    `PAGE ${String(currentPage).padStart(2, "0")} / ${String(totalPages).padStart(2, "0")}`;
+
+  projectsEl.className = "grid" +
+    (currentView === "list" ? " list" : "");
+
+  if (!visible.length) {
+    projectsEl.innerHTML = `
+      <div class="empty">
+        <strong>No projects found.</strong>
+        Try another search term.
+      </div>`;
+  } else {
+    projectsEl.innerHTML = visible.map((project, index) => {
+      const number = String(start + index + 1).padStart(2, "0");
+      const title = escapeHTML(project.title);
+      const description = escapeHTML(project.description);
+      const image = escapeHTML(project.image);
+      const url = escapeHTML(project.url || "#");
+
+      return `
+        <article class="project">
+          <a class="project-link" href="${url}"
+             ${project.url && project.url !== "#" ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+            <div class="project-image">
+              <img src="${image}" alt="${title}"
+                loading="lazy"
+                onerror="this.style.opacity='.15'">
+              <div class="project-overlay">
+                <span>↗</span>
+              </div>
+            </div>
+            <div class="project-meta">
+              <div>
+                <span class="project-index">${number} / PROJECT</span>
+                <h3 class="project-name">${title}</h3>
+                <div class="project-description">${description}</div>
+              </div>
+            </div>
+          </a>
+        </article>`;
+    }).join("");
+  }
+
+  renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+  const numbers = document.getElementById("pageNumbers");
+  numbers.innerHTML = "";
+
+  const pages = new Set([
+    1,
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+    totalPages
+  ]);
+
+  [...pages].filter(p => p >= 1 && p <= totalPages)
+    .sort((a,b) => a-b)
+    .forEach((page, index, array) => {
+      if (index && page - array[index - 1] > 1) {
+        const dots = document.createElement("span");
+        dots.textContent = "…";
+        dots.style.alignSelf = "center";
+        dots.style.color = "#999";
+        numbers.appendChild(dots);
+      }
+
+      const button = document.createElement("button");
+      button.textContent = page;
+      button.classList.toggle("active", page === currentPage);
+      button.setAttribute("aria-label", `Page ${page}`);
+      button.setAttribute("aria-current",
+        page === currentPage ? "page" : "false");
+
+      button.addEventListener("click", () => {
+        currentPage = page;
+        renderProjects();
+        scrollToArchive();
+      });
+
+      numbers.appendChild(button);
+    });
+
+  document.getElementById("prev").disabled = currentPage === 1;
+  document.getElementById("next").disabled = currentPage === totalPages;
+}
+
+function scrollToArchive() {
+  document.getElementById("work").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+searchEl.addEventListener("input", () => {
+  currentPage = 1;
+  renderProjects();
+});
+
+sortEl.addEventListener("change", () => {
+  currentPage = 1;
+  renderProjects();
+});
+
+document.getElementById("gridBtn").addEventListener("click", () => {
+  currentView = "grid";
+  updateViewButtons();
+  renderProjects();
+});
+
+document.getElementById("listBtn").addEventListener("click", () => {
+  currentView = "list";
+  updateViewButtons();
+  renderProjects();
+});
+
+function updateViewButtons() {
+  const grid = currentView === "grid";
+  document.getElementById("gridBtn").classList.toggle("active", grid);
+  document.getElementById("listBtn").classList.toggle("active", !grid);
+  document.getElementById("gridBtn").setAttribute("aria-pressed", grid);
+  document.getElementById("listBtn").setAttribute("aria-pressed", !grid);
+}
+
+document.getElementById("prev").addEventListener("click", () => {
+  if (currentPage > 1) {
+    currentPage--;
+    renderProjects();
+    scrollToArchive();
+  }
+});
+
+document.getElementById("next").addEventListener("click", () => {
+  const totalPages = Math.ceil(getFilteredProjects().length / PAGE_SIZE);
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderProjects();
+    scrollToArchive();
+  }
+});
+
+renderFeaturedProjects();
+renderProjects();
+</script>
+</body>
+</html>
